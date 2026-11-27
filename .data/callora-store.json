@@ -1,0 +1,48 @@
+{
+  "appointments": [
+    {
+      "id": "cal-mwyulvhd",
+      "fullName": "Elena Vance",
+      "email": "elena@northstar.io",
+      "company": "Northstar Logistics",
+      "service": "BPO & Customer Operations",
+      "date": "2026-12-10",
+      "timeSlot": "09:00 AM UTC",
+      "notes": "",
+      "status": "Confirmed",
+      "createdAt": "2026-11-27T10:38:23.905Z"
+    },
+    {
+      "id": "cal-1001",
+      "fullName": "Claire Thornton",
+      "email": "c.thornton@northstar-logistics.io",
+      "company": "Northstar Logistics",
+      "service": "AI & Automation",
+      "date": "2026-12-03",
+      "timeSlot": "10:00 AM UTC",
+      "notes": "Automated carrier intake & exception triage rollout.",
+      "status": "Confirmed",
+      "createdAt": "2026-11-26T09:15:00.000Z"
+    }
+  ],
+  "inquiries": [
+    {
+      "id": "inq-mwyxasde",
+      "name": "Abhijeet Sarkar",
+      "email": "theabhijeetsarkar@gmail.com",
+      "company": "",
+      "topic": "BPO & Customer Operations",
+      "message": "sfdg bcvcxjhcvbch  c",
+      "createdAt": "2026-11-27T11:53:45.506Z"
+    },
+    {
+      "id": "inq-mwyuoep4",
+      "name": "Jordan Lee",
+      "email": "jordan@acme-ops.com",
+      "company": "",
+      "topic": "BPO & Customer Operations",
+      "message": "Interested in deploying Callora AI & Automation pipelines for Q1.",
+      "createdAt": "2026-11-27T10:40:22.120Z"
+    }
+  ]
+}
