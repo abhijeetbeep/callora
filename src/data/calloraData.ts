@@ -38,12 +38,15 @@ export interface ProjectItem {
   title: string;
   category: string;
   year: string;
+  timeline?: string;
   image: string;
   summary: string;
   challenge: string;
   solution: string;
   impact: string[];
   stack: string[];
+  liveUrl?: string;
+  githubUrl?: string;
 }
 
 export const CALLORA_SERVICES: ServiceItem[] = [

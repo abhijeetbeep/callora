@@ -31,6 +31,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const [activeProcessIndex, setActiveProcessIndex] = useState<number>(0);
   const [activeTechIndex, setActiveTechIndex] = useState<number>(0);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedProjectOrigin, setSelectedProjectOrigin] = useState<DOMRect | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const [telemetrySummary, setTelemetrySummary] = useState<{
@@ -620,7 +621,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <DimensionalProjectCard
                   key={project.id}
                   project={project}
-                  onOpen={(p) => setSelectedProject(p)}
+                  onOpen={(p, rect) => {
+                    setSelectedProjectOrigin(rect ?? null);
+                    setSelectedProject(p);
+                  }}
                 />
               ))}
             </div>
@@ -671,6 +675,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       <ProjectDetailModal
         project={selectedProject}
+        originRect={selectedProjectOrigin}
         onClose={() => setSelectedProject(null)}
         onBookConsultation={() => onNavigate('/appointment')}
       />

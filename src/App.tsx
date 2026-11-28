@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { AIConciergeDrawer } from './components/AIConciergeDrawer';
@@ -11,27 +13,31 @@ import { DashboardPage } from './pages/DashboardPage';
 import { AppointmentPage } from './pages/AppointmentPage';
 import { ContactPage } from './pages/ContactPage';
 
+const PAGE_EASE = [0.22, 1, 0.36, 1] as const;
+
 function getCurrentRoute() {
   return window.location.pathname + window.location.search;
 }
 
 export default function App() {
   const [route, setRoute] = useState<string>(() => getCurrentRoute());
+  const reducedMotion = Boolean(useReducedMotion());
 
   useEffect(() => {
     const onPopState = () => {
       setRoute(getCurrentRoute());
-      window.scrollTo({ top: 0 });
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const navigate = (path: string) => {
-    if (path === route) return;
+    if (path === route) {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      return;
+    }
     window.history.pushState({}, '', path);
     setRoute(path);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const [pathname, search] = route.split('?');
@@ -67,12 +73,56 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#0F172A]">
-      <Navbar currentPath={pathname} onNavigate={navigate} />
-      {renderPage()}
-      <Footer onNavigate={navigate} />
-      <AIConciergeDrawer onNavigate={navigate} />
-      <WhatsAppChatWidget />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-white text-[#0F172A]">
+        <Navbar currentPath={pathname} onNavigate={navigate} />
+        <AnimatePresence
+          mode="wait"
+          initial={false}
+          onExitComplete={() => {
+            window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+            ScrollTrigger.refresh();
+          }}
+        >
+          <motion.div
+            key={pathname || '/'}
+            className="min-h-screen"
+            initial={
+              reducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, y: 12, filter: 'blur(5px)' }
+            }
+            animate={
+              reducedMotion
+                ? { opacity: 1 }
+                : {
+                    opacity: 1,
+                    y: 0,
+                    filter: 'blur(0px)',
+                    transitionEnd: { filter: 'none', transform: 'none' },
+                  }
+            }
+            exit={
+              reducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, y: -10, filter: 'blur(4px)' }
+            }
+            transition={
+              reducedMotion
+                ? { duration: 0.12 }
+                : { duration: 0.26, ease: PAGE_EASE }
+            }
+            onAnimationComplete={() => {
+              ScrollTrigger.refresh();
+            }}
+          >
+            {renderPage()}
+          </motion.div>
+        </AnimatePresence>
+        <Footer onNavigate={navigate} />
+        <AIConciergeDrawer onNavigate={navigate} />
+        <WhatsAppChatWidget />
+      </div>
+    </MotionConfig>
   );
 }

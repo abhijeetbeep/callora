@@ -4,7 +4,7 @@ import { ProjectItem } from '../data/calloraData';
 
 interface DimensionalProjectCardProps {
   project: ProjectItem;
-  onOpen: (project: ProjectItem) => void;
+  onOpen: (project: ProjectItem, originRect?: DOMRect | null) => void;
 }
 
 export function DimensionalProjectCard({ project, onOpen }: DimensionalProjectCardProps) {
@@ -29,7 +29,7 @@ export function DimensionalProjectCard({ project, onOpen }: DimensionalProjectCa
       <button
         ref={cardRef}
         type="button"
-        onClick={() => onOpen(project)}
+        onClick={() => onOpen(project, cardRef.current?.getBoundingClientRect() ?? null)}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{

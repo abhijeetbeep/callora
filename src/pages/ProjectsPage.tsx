@@ -12,6 +12,7 @@ const FILTERS = ['All', 'BPO & Customer Operations', 'AI & Automation', 'Tech & 
 export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
   const [filter, setFilter] = useState('All');
   const [selected, setSelected] = useState<ProjectItem | null>(null);
+  const [originRect, setOriginRect] = useState<DOMRect | null>(null);
 
   const visibleProjects =
     filter === 'All'
@@ -58,7 +59,10 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
             <DimensionalProjectCard
               key={project.id}
               project={project}
-              onOpen={(p) => setSelected(p)}
+              onOpen={(p, rect) => {
+                setOriginRect(rect ?? null);
+                setSelected(p);
+              }}
             />
           ))}
         </section>
@@ -66,6 +70,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
 
       <ProjectDetailModal
         project={selected}
+        originRect={originRect}
         onClose={() => setSelected(null)}
         onBookConsultation={() => onNavigate('/appointment')}
       />
