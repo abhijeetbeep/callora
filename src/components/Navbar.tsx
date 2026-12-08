@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: 'About', path: '/about' },
   { label: 'Services', path: '/services' },
   { label: 'Projects', path: '/projects' },
+  { label: 'Showcase', path: '/showcase' },
   { label: 'Dashboard', path: '/dashboard' },
   { label: 'Contact', path: '/contact' },
 ];
@@ -185,9 +186,9 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           </span>
         </motion.a>
 
-        {/* Zone 2: 5 concise single-line text links with travelling active indicator & Services dropdown */}
+        {/* Zone 2: Concise single-line text links with travelling active indicator & Services dropdown */}
         <LayoutGroup id="callora-desktop-nav">
-          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-2">
+          <nav aria-label="Main navigation" className="hidden md:flex items-center md:gap-1 lg:gap-2">
             {NAV_LINKS.map((link) => {
               const isActive = isRouteActive(link.path);
 
@@ -210,7 +211,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                         }}
                         whileTap={reducedMotion ? undefined : { scale: 0.96 }}
                         transition={{ duration: 0.14, ease: EASE_PREMIUM }}
-                        className={`group relative flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm whitespace-nowrap shrink-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] ${
+                        className={`group relative flex items-center gap-1 px-2.5 lg:px-3.5 py-2 rounded-lg text-sm whitespace-nowrap shrink-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] ${
                           isActive
                             ? 'font-semibold text-[#2563EB]'
                             : 'font-medium text-[#475569] hover:text-[#2563EB] hover:bg-[#EFF6FF]/75 hover:shadow-[0_2px_14px_rgba(37,99,235,0.09)]'
@@ -343,7 +344,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                   }}
                   whileTap={reducedMotion ? undefined : { scale: 0.96 }}
                   transition={{ duration: 0.14, ease: EASE_PREMIUM }}
-                  className={`group relative px-3.5 py-2 rounded-lg text-sm whitespace-nowrap shrink-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] ${
+                  className={`group relative px-2.5 lg:px-3.5 py-2 rounded-lg text-sm whitespace-nowrap shrink-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] ${
                     isActive
                       ? 'font-semibold text-[#2563EB]'
                       : 'font-medium text-[#475569] hover:text-[#2563EB] hover:bg-[#EFF6FF]/75 hover:shadow-[0_2px_14px_rgba(37,99,235,0.09)]'

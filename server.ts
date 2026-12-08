@@ -444,6 +444,23 @@ async function startServer() {
     });
   });
 
+  // Serve static sub-demo directories (/showcase/crm/, etc.) while letting exact /showcase route to the React SPA
+  app.use('/showcase', (req, res, next) => {
+    const cleanPath = req.path;
+    const isExactSpaRoute = req.originalUrl.split('?')[0] === '/showcase';
+    if (!isExactSpaRoute && (cleanPath === '/' || !path.extname(cleanPath))) {
+      const staticRoot = IS_PROD
+        ? path.resolve(__dirname, 'dist', 'showcase')
+        : path.resolve(__dirname, 'public', 'showcase');
+      const targetIndex = path.join(staticRoot, cleanPath.replace(/^\/+/, ''), 'index.html');
+      if (fs.existsSync(targetIndex)) {
+        res.sendFile(targetIndex);
+        return;
+      }
+    }
+    next();
+  });
+
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({

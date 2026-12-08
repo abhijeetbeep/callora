@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   interpolateSceneByScroll,
   computeServiceNodePosition,
@@ -9,6 +11,7 @@ import {
 } from './sceneMath.ts';
 import { CALLORA_SERVICES } from '../data/calloraData.ts';
 import { SERVICE_DETAILS_BY_SLUG } from '../data/serviceDetailsData.ts';
+import { SHOWCASE_DEMOS, IN_DEVELOPMENT_PRODUCTS } from '../data/showcaseData.ts';
 
 test('interpolateSceneByScroll transitions smoothly from hero to cta', () => {
   const start = interpolateSceneByScroll(0);
@@ -86,6 +89,16 @@ test('SERVICE_DETAILS_BY_SLUG provides unique content, headlines, capabilities, 
       seenFaqQuestions.add(faq.question);
     }
   }
+});
+
+test('SHOWCASE_DEMOS references 7 existing static product demos and in-development products', () => {
+  assert.equal(SHOWCASE_DEMOS.length, 7);
+  for (const demo of SHOWCASE_DEMOS) {
+    assert.ok(demo.demoPath.startsWith('/showcase/'));
+    const diskPath = path.resolve(process.cwd(), 'public', demo.demoPath.replace(/^\/+/, ''));
+    assert.equal(fs.existsSync(diskPath), true, `Missing showcase file: ${diskPath}`);
+  }
+  assert.equal(IN_DEVELOPMENT_PRODUCTS.length, 2);
 });
 
 test('expDampFactor stays bounded in [0, 1]', () => {

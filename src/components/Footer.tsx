@@ -49,6 +49,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <li><a href="/about" onClick={(e) => go(e, '/about')} className="hover:text-[#2563EB] transition-colors">About Callora</a></li>
               <li><a href="/services" onClick={(e) => go(e, '/services')} className="hover:text-[#2563EB] transition-colors">All Services</a></li>
               <li><a href="/projects" onClick={(e) => go(e, '/projects')} className="hover:text-[#2563EB] transition-colors">Projects</a></li>
+              <li><a href="/showcase" onClick={(e) => go(e, '/showcase')} className="hover:text-[#2563EB] transition-colors">Live Product Demos</a></li>
               <li><a href="/dashboard" onClick={(e) => go(e, '/dashboard')} className="hover:text-[#2563EB] transition-colors">3D Operations Dashboard</a></li>
             </ul>
           </div>

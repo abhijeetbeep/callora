@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CALLORA_PROJECTS, ProjectItem } from '../data/calloraData';
 import { DimensionalProjectCard } from '../components/DimensionalProjectCard';
 import { ProjectDetailModal } from '../components/ProjectDetailModal';
+import { LiveProductShowcaseSection } from '../components/LiveProductShowcaseSection';
 
 interface ProjectsPageProps {
   onNavigate: (path: string) => void;
@@ -65,6 +66,10 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
               }}
             />
           ))}
+        </section>
+
+        <section className="pt-8 border-t border-[#E2E8F0]">
+          <LiveProductShowcaseSection onNavigate={onNavigate} />
         </section>
       </div>
 

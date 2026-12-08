@@ -82,6 +82,12 @@ export const DEFAULT_ROUTE_SEO: Record<string, RouteSeoConfig> = {
       'Inspect delivered Callora systems spanning omnichannel customer operations, intelligent document automation, talent portals, and growth telemetry.',
     canonicalPath: '/projects',
   },
+  '/showcase': {
+    title: 'Live Product Showcase — 7 Interactive Software Demos | Callora',
+    description:
+      'Try seven live working Callora software demos including Meridian CRM, Lumen LMS, Maison Nord e-commerce, Calm Booking, Stratus SaaS Console, Aurelia Estates, and Ledger ERP.',
+    canonicalPath: '/showcase',
+  },
   '/dashboard': {
     title: '3D Operations Intelligence Dashboard — Callora',
     description:

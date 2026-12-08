@@ -14,6 +14,7 @@ import { CalloraWorldCanvas, WorldInteractionEvent } from '../three/CalloraWorld
 import { CHAPTER_PRESETS, ChapterId, interpolateSceneByScroll } from '../utils/sceneMath';
 import { DimensionalProjectCard } from '../components/DimensionalProjectCard';
 import { ProjectDetailModal } from '../components/ProjectDetailModal';
+import { LiveProductShowcaseSection } from '../components/LiveProductShowcaseSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -651,6 +652,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 />
               ))}
             </div>
+          </div>
+
+          {/* Interactive 7-Product Live Demos & Proprietary Products Showcase */}
+          <div className="pointer-events-auto mt-10 rounded-3xl border border-[#E2E8F0] bg-white/96 p-7 sm:p-10 shadow-[0_18px_54px_rgba(15,23,42,0.06)]">
+            <LiveProductShowcaseSection compactHeader onNavigate={onNavigate} />
           </div>
         </section>
 

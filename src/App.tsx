@@ -12,6 +12,7 @@ import { ProjectsPage } from './pages/ProjectsPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { AppointmentPage } from './pages/AppointmentPage';
 import { ContactPage } from './pages/ContactPage';
+import { ShowcasePage } from './pages/ShowcasePage';
 import { applyRouteSeo, DEFAULT_ROUTE_SEO } from './utils/seo';
 
 const PAGE_EASE = [0.22, 1, 0.36, 1] as const;
@@ -66,6 +67,9 @@ export default function App() {
     }
     if (pathname === '/projects') {
       return <ProjectsPage onNavigate={navigate} />;
+    }
+    if (pathname === '/showcase') {
+      return <ShowcasePage onNavigate={navigate} />;
     }
     if (pathname === '/dashboard') {
       return <DashboardPage onNavigate={navigate} />;

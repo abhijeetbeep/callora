@@ -78,6 +78,7 @@ Callora organizes its offerings in primary order across navigation, forms, 3D sc
 - **Cinematic Scroll-Driven Animations**: GSAP `ScrollTrigger` chapter progress on the homepage paired with `motion/react` scroll parallax, image reveals, and directional section transitions.
 - **Smooth Page Transitions & Animated Navbar**: `AnimatePresence` route transitions with blur/elevation motion, travelling active-pill navbar indicators, desktop 7-service dropdown menu, and mobile accordion navigation.
 - **Dedicated Service Detail Pages**: Complete 10-section landing pages at `/services/<slug>` for all seven services, including sticky 55%/45% 3D capabilities, interactive timelines, Why Callora cards, and related deployments.
+- **Interactive 7-Product Live Software Showcase**: Embedded live browser viewer, 7 bespoke identity bento cards (`Meridian CRM`, `Lumen`, `Maison Nord`, `Calm`, `Stratus Console`, `Aurelia Estates`, `Ledger ERP`), and proprietary product cards (`CALFIT`, `DocuSense`) integrated into Homepage, Projects, and `/showcase`.
 - **Animated Project Showcase Popups**: Perspective 3D-tilting project cards (`DimensionalProjectCard`) opening a portal-rendered `ProjectDetailModal` with origin-aware spring motion and keyboard focus trapping.
 - **Gemini-Powered AI Chatbot & Live Voice**: Server-proxied text chat (`/api/chat`) and bidirectional WebSocket audio streaming (`/api/live`) via `AIConciergeDrawer`.
 - **WhatsApp Business Integration**: Floating interactive WhatsApp preview widget (`WhatsAppChatWidget`) with 7 service-aligned quick replies plus contextual `wa.me/918085890496` links on contact and service pages.
@@ -170,6 +171,7 @@ callora/
 │   └── screenshots/              # Recommended directory for UI preview captures
 ├── public/
 │   ├── assets/aistudio/          # Brand logo asset (logo_38347d0f.png)
+│   ├── showcase/                 # 7 self-contained live product demos & UI toolkit
 │   ├── apple-touch-icon.png      # iOS home screen icon
 │   ├── favicon*.png / .ico       # Browser favicons
 │   ├── robots.txt                # Search engine crawl directives
@@ -181,6 +183,7 @@ callora/
 │   │   ├── AIConciergeDrawer.tsx # Gemini text chat & live voice consultation drawer
 │   │   ├── DimensionalProjectCard.tsx # 3D tilt project preview card
 │   │   ├── Footer.tsx            # Global footer with 7-service links & WhatsApp
+│   │   ├── LiveProductShowcaseSection.tsx # Live 7-demo browser viewer, bento & product labs
 │   │   ├── Navbar.tsx            # Animated header, 7-service dropdown & mobile drawer
 │   │   ├── ProjectDetailModal.tsx# Accessible modal with origin-aware spring animation
 │   │   ├── SceneContainer.tsx    # Shared R3F canvas, lighting rig & software-GL pacer
@@ -189,12 +192,14 @@ callora/
 │   ├── data/
 │   │   ├── calloraData.ts        # Core 7-service definitions, process stages & projects
 │   │   ├── serviceDetailsData.ts # Rich copy, capabilities, use cases, timelines & FAQs
-│   │   └── serviceDetailsTypes.ts# TypeScript interfaces for service detail pages
+│   │   ├── serviceDetailsTypes.ts# TypeScript interfaces for service detail pages
+│   │   └── showcaseData.ts       # Metadata for 7 live product demos & product labs
 │   ├── pages/
 │   │   ├── HomePage.tsx          # 7-chapter interactive 3D scroll experience
 │   │   ├── ServicesPage.tsx      # 7-service matrix & /services/:slug dispatcher
 │   │   ├── AboutPage.tsx         # Company philosophy, process & 7-pillar overview
-│   │   ├── ProjectsPage.tsx      # Filterable Callora case studies showcase
+│   │   ├── ProjectsPage.tsx      # Filterable Callora case studies & live demos
+│   │   ├── ShowcasePage.tsx      # Dedicated /showcase page for live interactive demos
 │   │   ├── DashboardPage.tsx     # Live 3D operational telemetry dashboard
 │   │   ├── AppointmentPage.tsx   # Consultation scheduling with service preselection
 │   │   └── ContactPage.tsx       # Direct inquiry form, channels & WhatsApp card
