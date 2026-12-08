@@ -8,6 +8,7 @@ import {
   validateContactInput,
 } from './sceneMath.ts';
 import { CALLORA_SERVICES } from '../data/calloraData.ts';
+import { SERVICE_DETAILS_BY_SLUG } from '../data/serviceDetailsData.ts';
 
 test('interpolateSceneByScroll transitions smoothly from hero to cta', () => {
   const start = interpolateSceneByScroll(0);
@@ -56,6 +57,35 @@ test('CALLORA_SERVICES has all 7 services in required sequence with Staff Augmen
   assert.equal(primary.coverageAreas?.length, 8);
   assert.ok(primary.extendingTeamsExplanation);
   assert.ok(primary.differentiation);
+});
+
+test('SERVICE_DETAILS_BY_SLUG provides unique content, headlines, capabilities, and FAQs for all 7 services', () => {
+  const seenHeadlines = new Set<string>();
+  const seenFaqQuestions = new Set<string>();
+
+  for (const svc of CALLORA_SERVICES) {
+    const detail = SERVICE_DETAILS_BY_SLUG[svc.slug];
+    assert.ok(detail, `Missing rich service detail for ${svc.slug}`);
+    assert.equal(detail.slug, svc.slug);
+    assert.ok(detail.heroHeadline.length > 0);
+    assert.equal(seenHeadlines.has(detail.heroHeadline), false);
+    seenHeadlines.add(detail.heroHeadline);
+
+    assert.ok(detail.capabilities.length >= 6, `Expected >=6 capabilities for ${svc.slug}`);
+    assert.equal(detail.useCases.length, 2, `Expected 2 use cases for ${svc.slug}`);
+    assert.ok(detail.processSteps.length >= 6, `Expected >=6 process steps for ${svc.slug}`);
+    assert.ok(detail.whyCalloraItems.length >= 6, `Expected >=6 why items for ${svc.slug}`);
+    assert.ok(detail.faqs.length >= 6, `Expected >=6 FAQs for ${svc.slug}`);
+
+    for (const faq of detail.faqs) {
+      assert.equal(
+        seenFaqQuestions.has(faq.question),
+        false,
+        `Duplicate FAQ question detected: ${faq.question}`,
+      );
+      seenFaqQuestions.add(faq.question);
+    }
+  }
 });
 
 test('expDampFactor stays bounded in [0, 1]', () => {

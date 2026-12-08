@@ -12,6 +12,7 @@ import { ProjectsPage } from './pages/ProjectsPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { AppointmentPage } from './pages/AppointmentPage';
 import { ContactPage } from './pages/ContactPage';
+import { applyRouteSeo, DEFAULT_ROUTE_SEO } from './utils/seo';
 
 const PAGE_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -42,6 +43,12 @@ export default function App() {
 
   const [pathname, search] = route.split('?');
   const params = new URLSearchParams(search || '');
+
+  useEffect(() => {
+    if (pathname.startsWith('/services/')) return;
+    const seoConfig = DEFAULT_ROUTE_SEO[pathname || '/'] ?? DEFAULT_ROUTE_SEO['/'];
+    applyRouteSeo(seoConfig);
+  }, [pathname]);
 
   const renderPage = () => {
     if (pathname === '/' || pathname === '') {

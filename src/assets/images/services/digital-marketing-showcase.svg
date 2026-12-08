@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg-dm" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="bar-dm" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg-dm)"/>
+  <g transform="translate(820 180)">
+    <rect x="0" y="380" width="76" height="180" rx="16" fill="url(#bar-dm)"/>
+    <rect x="108" y="310" width="76" height="250" rx="16" fill="url(#bar-dm)"/>
+    <rect x="216" y="250" width="76" height="310" rx="16" fill="url(#bar-dm)"/>
+    <rect x="324" y="175" width="76" height="385" rx="16" fill="url(#bar-dm)"/>
+    <rect x="432" y="105" width="76" height="455" rx="16" fill="url(#bar-dm)"/>
+    <rect x="540" y="30" width="76" height="530" rx="16" fill="url(#bar-dm)"/>
+    <path d="M38 350 C146 290, 254 230, 362 150 C470 70, 520 45, 578 12" stroke="#E0F2FE" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="38" cy="350" r="10" fill="#FFFFFF"/>
+    <circle cx="254" cy="230" r="10" fill="#FFFFFF"/>
+    <circle cx="578" cy="12" r="12" fill="#38BDF8" stroke="#FFFFFF" stroke-width="3"/>
+  </g>
+</svg>

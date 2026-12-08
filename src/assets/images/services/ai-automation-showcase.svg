@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg-ai" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#091124"/>
+      <stop offset="60%" stop-color="#10254D"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+    <radialGradient id="glow-ai" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1150 450) rotate(90) scale(380 460)">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.52"/>
+      <stop offset="65%" stop-color="#2563EB" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#091124" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg-ai)"/>
+  <rect width="1600" height="900" fill="url(#glow-ai)"/>
+  <g stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1.2">
+    <path d="M740 450 C900 220, 1020 220, 1150 450 C1280 680, 1400 680, 1520 450"/>
+    <path d="M740 450 C900 680, 1020 680, 1150 450 C1280 220, 1400 220, 1520 450"/>
+    <path d="M820 180 L1150 450 L1460 210"/>
+    <path d="M820 720 L1150 450 L1460 690"/>
+  </g>
+  <g transform="translate(1150 450)">
+    <polygon points="0,-190 165,-95 165,95 0,190 -165,95 -165,-95" fill="#1E40AF" fill-opacity="0.32" stroke="#60A5FA" stroke-width="2"/>
+    <polygon points="0,-130 112,-65 112,65 0,130 -112,65 -112,-65" fill="#06B6D4" fill-opacity="0.24" stroke="#38BDF8" stroke-width="2"/>
+    <polygon points="0,-70 60,-35 60,35 0,70 -60,35 -60,-35" fill="#38BDF8" fill-opacity="0.72" stroke="#E0F2FE" stroke-width="2"/>
+    <circle cx="0" cy="0" r="245" stroke="#93C5FD" stroke-opacity="0.28" stroke-dasharray="10 12" stroke-width="1.5"/>
+  </g>
+  <g fill="#38BDF8">
+    <circle cx="820" cy="180" r="14"/>
+    <circle cx="1460" cy="210" r="14"/>
+    <circle cx="820" cy="720" r="14"/>
+    <circle cx="1460" cy="690" r="14"/>
+    <circle cx="960" cy="300" r="10" fill="#93C5FD"/>
+    <circle cx="1340" cy="590" r="10" fill="#93C5FD"/>
+  </g>
+</svg>
