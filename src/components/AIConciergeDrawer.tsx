@@ -22,23 +22,23 @@ interface TranscriptEntry {
   text: string;
 }
 
-const CHAT_STORAGE_KEY = 'callora_ai_chat_history_v1';
+const CHAT_STORAGE_KEY = 'callora_ai_chat_history_v2';
 
 const INITIAL_CHAT: ChatMessage[] = [
   {
     id: 'welcome',
     role: 'model',
-    text: "Hello! 👋 Welcome to Callora — Smarter Business. Better Operations. Ask me in English or Hinglish about our BPO, AI & Automation, Digital Solutions, Hiring, Tech & Development, or Digital Marketing services.",
+    text: "Hello! 👋 Welcome to Callora — Smarter Business. Better Operations. Ask me in English or Hinglish about our Staff Augmentation, AI & Automation, Digital Solutions, Hiring Solutions, Tech & Development, Digital Marketing, or BPO & Customer Operations services.",
   },
 ];
 
 const SUGGESTIONS = [
   'What services does Callora provide?',
-  'I need BPO services.',
+  'I need Staff Augmentation for my team.',
+  'How is Staff Augmentation different from Hiring Solutions?',
   'I want an AI chatbot for my business.',
   'I need a website developed.',
-  'I am looking for digital marketing.',
-  'How can I contact your team?',
+  'I need BPO & Customer Operations support.',
 ];
 
 function loadSessionChat(): ChatMessage[] {

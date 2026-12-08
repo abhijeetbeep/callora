@@ -200,7 +200,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </h1>
 
               <p className="max-w-xl text-sm sm:text-lg leading-relaxed text-[#475569]">
-                Empowering businesses with intelligent operations, AI-powered solutions, customer support and innovative digital technology.
+                Empowering businesses with staff augmentation, AI-powered automation, intelligent operations, and innovative digital technology.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -347,7 +347,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold tracking-widest text-[#2563EB]">
-                  02 · SIX CORE CAPABILITIES
+                  02 · SEVEN CORE CAPABILITIES
                 </p>
                 <h2 className="mt-1 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A]">
                   Interactive 3D Service Constellation
@@ -361,33 +361,47 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBEAFE] bg-[#EFF6FF] px-3 py-1.5 text-xs font-semibold text-[#2563EB] hover:bg-[#DBEAFE]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
-                  <span>Return to All 6 Nodes</span>
+                  <span>Return to All 7 Nodes</span>
                 </button>
               )}
             </div>
 
             <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-              Select any of the six 3D service nodes in space or below to bring its architecture into focus.
+              Select any of the seven 3D service nodes in space or below to bring its architecture into focus.
             </p>
 
-            {/* 6 Interactive Spatial Selector Controls */}
+            {/* 7 Interactive Spatial Selector Controls */}
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
               {CALLORA_SERVICES.map((svc, idx) => {
                 const isSelected = focusedServiceIndex === idx;
+                const isLast = idx === CALLORA_SERVICES.length - 1;
                 return (
                   <button
                     key={svc.id}
                     type="button"
                     onClick={() => setFocusedServiceIndex(isSelected ? null : idx)}
                     className={`rounded-xl border px-3.5 py-2.5 text-left transition-all duration-150 ${
+                      isLast
+                        ? 'sm:col-span-2 sm:w-[calc(50%-0.3125rem)] sm:mx-auto md:col-span-1 md:w-full md:mx-0 md:col-start-2'
+                        : ''
+                    } ${
                       isSelected
                         ? 'border-[#2563EB] bg-[#EFF6FF] shadow-sm'
-                        : 'border-[#E2E8F0] bg-[#F8FBFF] hover:border-[#93C5FD] hover:bg-white'
+                        : svc.isPrimary
+                          ? 'border-[#93C5FD] ring-1 ring-[#DBEAFE] bg-[#F8FBFF] hover:border-[#2563EB] hover:bg-white'
+                          : 'border-[#E2E8F0] bg-[#F8FBFF] hover:border-[#93C5FD] hover:bg-white'
                     }`}
                   >
-                    <p className="font-mono text-[11px] font-semibold text-[#2563EB]">
-                      {svc.index}
-                    </p>
+                    <div className="flex items-center justify-between gap-1.5">
+                      <p className="font-mono text-[11px] font-semibold text-[#2563EB]">
+                        {svc.index}
+                      </p>
+                      {svc.isPrimary && (
+                        <span className="rounded-full bg-[#EFF6FF] px-1.5 py-0.5 text-[10px] font-semibold text-[#2563EB]">
+                          Primary
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-0.5 text-sm font-semibold text-[#0F172A] truncate">
                       {svc.title}
                     </p>
@@ -408,14 +422,23 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       {focusedService.title}
                     </h3>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(`/services/${focusedService.slug}`)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8]"
-                  >
-                    <span>Explore Service Page</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(`/appointment?service=${encodeURIComponent(focusedService.title)}`)}
+                      className="rounded-lg border border-[#BFDBFE] bg-white px-3.5 py-2 text-xs font-semibold text-[#2563EB] hover:bg-[#EFF6FF]"
+                    >
+                      Book Call
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(`/services/${focusedService.slug}`)}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8]"
+                    >
+                      <span>Service Details</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
                 </div>
 
                 <p className="text-sm leading-relaxed text-[#475569]">
@@ -649,7 +672,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </h2>
 
             <p className="mx-auto max-w-lg text-base leading-relaxed text-[#475569]">
-              Every capability—from 24/7 customer operations and AI workflows to custom software—converges around your operational goals.
+              Every capability—from staff augmentation and AI workflows to custom software and 24/7 customer operations—converges around your operational goals.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">

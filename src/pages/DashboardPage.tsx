@@ -11,12 +11,13 @@ interface DashboardPageProps {
 }
 
 const FALLBACK_PILLARS: TelemetryPillar[] = [
-  { id: 'bpo', label: 'Customer Ops SLA', score: 96.4, throughput: 1420, unit: 'tickets/hr' },
+  { id: 'staff-aug', label: 'Staff Augmentation', score: 97.2, throughput: 128, unit: 'embedded specialists' },
   { id: 'ai', label: 'AI Automation Rate', score: 68.5, throughput: 3840, unit: 'tasks/hr' },
   { id: 'digital', label: 'Platform Uptime', score: 99.95, throughput: 940, unit: 'req/sec' },
-  { id: 'hiring', label: 'Pod Readiness', score: 93.2, throughput: 42, unit: 'active pods' },
+  { id: 'hiring', label: 'Talent Acquisition', score: 93.2, throughput: 42, unit: 'active pods' },
   { id: 'tech', label: 'API Velocity', score: 98.1, throughput: 610, unit: 'ops/sec' },
   { id: 'marketing', label: 'Pipeline Velocity', score: 91.6, throughput: 315, unit: 'leads/wk' },
+  { id: 'bpo', label: 'Customer Ops SLA', score: 96.4, throughput: 1420, unit: 'tickets/hr' },
 ];
 
 const FALLBACK_SERIES: TelemetrySeriesPoint[] = Array.from({ length: 24 }, (_, i) => ({
@@ -143,7 +144,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                   Selected 3D Pillar
                 </span>
                 <span className="font-mono text-xs text-[#475569] tabular-nums">
-                  0{selectedIdx + 1} / 06
+                  {String(selectedIdx + 1).padStart(2, '0')} / {String(pillars.length).padStart(2, '0')}
                 </span>
               </div>
 

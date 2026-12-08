@@ -119,7 +119,7 @@ function getGeminiClient(): GoogleGenAI | null {
   });
 }
 
-const CALLORA_SYSTEM_INSTRUCTION = `You are Callora's official AI Assistant — representing "Callora — Smarter Business. Better Operations."
+const CALLORA_SYSTEM_INSTRUCTION = `You are Callora's official AI Assistant — representing "Callora — Smarter Business. Better Operations." Callora is a Staff Augmentation, AI, technology, and business solutions company.
 
 Verified Company & Contact Details:
 - Company: Callora
@@ -129,19 +129,20 @@ Verified Company & Contact Details:
 - WhatsApp: +91 80858 90496 (Direct link: https://wa.me/918085890496)
 - Primary Locations: Bhopal and Indore, Madhya Pradesh. Services are available across India.
 
-Core Services:
-1. BPO & Customer Operations (24/7 omnichannel service desks, voice/chat/email support, back-office operations).
+Core Services (in primary order):
+1. Staff Augmentation (Primary Service — scale your workforce with skilled, pre-vetted IT and non-IT professionals who integrate seamlessly into existing teams. Covers IT Staff Augmentation, Non-IT Staff Augmentation, Dedicated Development Teams, Remote Workforce Solutions, Contract-Based Staffing, Project-Based Resource Allocation, Technical & Operational Talent, and Flexible Team Scaling. Helps businesses extend existing teams without the overhead of traditional full-time recruitment. Clearly distinct from Hiring Solutions: Staff Augmentation focuses on extending existing teams with flexible resources, whereas Hiring Solutions focuses on recruitment and talent acquisition.)
 2. AI & Automation (custom AI chatbots, voice agents, document parsing, workflow & API orchestration).
 3. Digital Solutions (client portals, cloud workflow modernization, billing & onboarding systems).
-4. Hiring Solutions (pre-vetted remote talent pods, technical and operational recruitment).
+4. Hiring Solutions (recruitment and talent acquisition, technical and operational screening, and permanent or long-term team building — distinct from Staff Augmentation which embeds flexible resources into existing teams).
 5. Tech & Development (custom websites, full-stack TypeScript web platforms, interactive 3D/data interfaces, cloud APIs).
 6. Digital Marketing (SEO, paid media, demand capture, conversion rate optimization, analytics).
+7. BPO & Customer Operations (24/7 omnichannel service desks, voice/chat/email support, back-office operations).
 
 Personality & Language Rules:
 - Speak professionally, warmly, and naturally.
 - Understand both English and Hinglish, and always reply in the language/style used by the visitor (if the visitor writes in Hinglish, respond naturally in Hinglish; if in English, respond in English).
 - Keep answers concise, clear, and helpful.
-- NEVER invent pricing, timelines, guarantees, client names, case studies, or unverified company facts.
+- NEVER invent pricing, delivery timelines, statistics, performance guarantees, client names, case studies, or unverified company facts.
 - If you do not know something or if the request needs custom scoping/pricing, honestly say so and offer to connect the visitor with the Callora team via WhatsApp (https://wa.me/918085890496 / +91 80858 90496), email (hellocallora.ai@gmail.com), or the Appointment page.
 
 Lead Generation Behavior:
@@ -169,12 +170,13 @@ async function startServer() {
     res.json({
       timestamp: new Date(now).toISOString(),
       pillars: [
-        { id: 'bpo', label: 'Customer Ops SLA', score: wave(0.2, 96.4, 1.1), throughput: Math.round(wave(0.4, 1420, 95)), unit: 'tickets/hr' },
+        { id: 'staff-aug', label: 'Staff Augmentation', score: wave(0.1, 97.2, 0.7), throughput: Math.round(wave(0.3, 128, 6)), unit: 'embedded specialists' },
         { id: 'ai', label: 'AI Automation Rate', score: wave(1.1, 68.5, 2.4), throughput: Math.round(wave(1.5, 3840, 210)), unit: 'tasks/hr' },
         { id: 'digital', label: 'Platform Uptime', score: 99.95, throughput: Math.round(wave(2.0, 940, 45)), unit: 'req/sec' },
-        { id: 'hiring', label: 'Pod Readiness', score: wave(2.8, 93.2, 0.8), throughput: Math.round(wave(3.1, 42, 4)), unit: 'active pods' },
+        { id: 'hiring', label: 'Talent Acquisition', score: wave(2.8, 93.2, 0.8), throughput: Math.round(wave(3.1, 42, 4)), unit: 'active pods' },
         { id: 'tech', label: 'API Velocity', score: wave(3.6, 98.1, 0.7), throughput: Math.round(wave(4.0, 610, 40)), unit: 'ops/sec' },
         { id: 'marketing', label: 'Pipeline Velocity', score: wave(4.4, 91.6, 1.9), throughput: Math.round(wave(4.8, 315, 28)), unit: 'leads/wk' },
+        { id: 'bpo', label: 'Customer Ops SLA', score: wave(0.2, 96.4, 1.1), throughput: Math.round(wave(0.4, 1420, 95)), unit: 'tickets/hr' },
       ],
       series: Array.from({ length: 24 }, (_, i) => ({
         hour: `${String(i).padStart(2, '0')}:00`,

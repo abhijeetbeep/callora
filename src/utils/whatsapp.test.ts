@@ -24,23 +24,41 @@ test('buildWhatsAppUrl generates exact direct contact CTA link and fallback', ()
   );
 });
 
-test('WHATSAPP_QUICK_REPLIES covers all 6 business inquiry options with contextual messages', () => {
+test('WHATSAPP_QUICK_REPLIES covers all 7 services in primary order plus general inquiry', () => {
+  const expectedOrder = [
+    'Staff Augmentation',
+    'AI & Automation',
+    'Digital Solutions',
+    'Hiring Solutions',
+    'Tech & Development',
+    'Digital Marketing',
+    'BPO & Customer Operations',
+    'Other Business Inquiry',
+  ];
+
   const expected: Record<string, string> = {
-    'BPO & Customer Support':
-      "Hello Callora! I'm interested in your BPO & Customer Support services. I would like to discuss my business requirements.",
+    'Staff Augmentation':
+      "Hello Callora! I'm interested in your Staff Augmentation services. I would like to discuss extending our team with skilled professionals.",
     'AI & Automation':
       "Hello Callora! I'm interested in your AI & Automation services. Please share more details.",
-    'Website & Development':
-      'Hello Callora! I need information about your website and development services.',
-    'Digital Marketing':
-      "Hello Callora! I'm interested in your Digital Marketing services.",
+    'Digital Solutions':
+      "Hello Callora! I'm interested in your Digital Solutions services. Please share more details.",
     'Hiring Solutions':
       'Hello Callora! I would like to know more about your Hiring Solutions.',
+    'Tech & Development':
+      'Hello Callora! I need information about your Tech & Development services.',
+    'Digital Marketing':
+      "Hello Callora! I'm interested in your Digital Marketing services.",
+    'BPO & Customer Operations':
+      "Hello Callora! I'm interested in your BPO & Customer Operations services. I would like to discuss my business requirements.",
     'Other Business Inquiry':
       'Hello Callora! I have a business inquiry and would like to connect with your team.',
   };
 
-  assert.equal(WHATSAPP_QUICK_REPLIES.length, 6);
+  assert.deepEqual(
+    WHATSAPP_QUICK_REPLIES.map((q) => q.label),
+    expectedOrder,
+  );
 
   for (const option of WHATSAPP_QUICK_REPLIES) {
     assert.equal(option.prefilledMessage, expected[option.label]);

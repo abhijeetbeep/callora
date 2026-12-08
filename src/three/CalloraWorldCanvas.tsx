@@ -214,7 +214,7 @@ function CalloraWorldContent({
       hn.rotation.y = elapsed * 0.6 + idx;
     });
 
-    // 3. Six Service Nodes constellation
+    // 3. Seven Service Nodes constellation
     const hasFocus = focusedIdx !== null;
     const serviceOpacityScale = Math.max(
       0.25,

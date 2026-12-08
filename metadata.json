@@ -1,6 +1,6 @@
 {
   "name": "Callora — Smarter Business. Better Operations.",
-  "description": "Immersive interactive 3D digital experience for Callora — intelligent operations, AI-powered automation, customer operations, digital solutions, hiring, tech development, and growth marketing.",
+  "description": "Immersive interactive 3D digital experience for Callora — staff augmentation, AI-powered automation, digital solutions, hiring solutions, tech development, digital marketing, and BPO & customer operations.",
   "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

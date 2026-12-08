@@ -39,7 +39,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             Smarter Business. <span className="text-[#2563EB]">Better Operations.</span>
           </h1>
           <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#475569]">
-            Callora was founded to solve a common scaling bottleneck: growing businesses outgrow fragmented outsourcing, brittle spreadsheets, and disconnected software agencies. We unify customer operations, AI automation, talent, and engineering under one roof.
+            Callora was founded to solve a common scaling bottleneck: growing businesses outgrow fragmented outsourcing, rigid hiring cycles, and disconnected software agencies. We unify staff augmentation, AI automation, engineering, and customer operations under one roof.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -56,7 +56,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               onClick={() => onNavigate('/services')}
               className="rounded-xl border border-[#CBD5E1] bg-white px-5 py-3 text-sm font-semibold text-[#0F172A] hover:border-[#3B82F6] hover:bg-[#EFF6FF]"
             >
-              Explore Our 6 Services
+              Explore Our 7 Services
             </button>
           </div>
         </section>
@@ -135,7 +135,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 INTEGRATED PRACTICE AREAS
               </p>
               <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#0F172A]">
-                Six Pillars Working in Sync
+                Seven Pillars Working in Sync
               </h2>
             </div>
             <button
@@ -148,20 +148,31 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {CALLORA_SERVICES.map((svc) => (
-              <button
-                key={svc.id}
-                type="button"
-                onClick={() => onNavigate(`/services/${svc.slug}`)}
-                className="rounded-2xl border border-[#E2E8F0] bg-[#F8FBFF] p-5 text-left transition-colors hover:border-[#3B82F6] hover:bg-white"
-              >
-                <p className="font-mono text-xs font-bold text-[#2563EB]">{svc.index}</p>
-                <h3 className="mt-2 font-display text-lg font-bold text-[#0F172A]">
-                  {svc.title}
-                </h3>
-                <p className="mt-1.5 text-sm text-[#475569]">{svc.tagline}</p>
-              </button>
-            ))}
+            {CALLORA_SERVICES.map((svc, idx) => {
+              const isLast = idx === CALLORA_SERVICES.length - 1;
+              return (
+                <button
+                  key={svc.id}
+                  type="button"
+                  onClick={() => onNavigate(`/services/${svc.slug}`)}
+                  className={`rounded-2xl border p-5 text-left transition-colors ${
+                    isLast
+                      ? 'sm:col-span-2 sm:w-[calc(50%-0.5rem)] sm:mx-auto lg:col-span-1 lg:w-full lg:mx-0 lg:col-start-2'
+                      : ''
+                  } ${
+                    svc.isPrimary
+                      ? 'border-[#93C5FD] ring-1 ring-[#DBEAFE] bg-[#F8FBFF] hover:border-[#2563EB] hover:bg-white'
+                      : 'border-[#E2E8F0] bg-[#F8FBFF] hover:border-[#3B82F6] hover:bg-white'
+                  }`}
+                >
+                  <p className="font-mono text-xs font-bold text-[#2563EB]">{svc.index}</p>
+                  <h3 className="mt-2 font-display text-lg font-bold text-[#0F172A]">
+                    {svc.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-[#475569]">{svc.tagline}</p>
+                </button>
+              );
+            })}
           </div>
         </section>
       </div>

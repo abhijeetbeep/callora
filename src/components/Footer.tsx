@@ -36,7 +36,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </span>
             </a>
             <p className="text-sm leading-relaxed text-[#475569] max-w-sm">
-              Smarter Business. Better Operations. Empowering modern organizations with intelligent operations, AI automation, and resilient digital engineering.
+              Smarter Business. Better Operations. Empowering modern organizations with staff augmentation, AI automation, intelligent operations, and resilient digital engineering.
             </p>
           </div>
 

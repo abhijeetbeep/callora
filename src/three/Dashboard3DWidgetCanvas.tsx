@@ -82,7 +82,7 @@ function Dashboard3DContent({
     coreGroup.position.y = 1.45;
     coreGroup.add(coreMesh, coreInner, coreRingA, coreRingB);
 
-    // 2. Six Interactive Service Pillar Towers
+    // 2. Seven Interactive Service Pillar Towers
     const towerBaseGeo = new THREE.CylinderGeometry(0.34, 0.42, 0.14, 6);
     const towerBarGeo = new THREE.BoxGeometry(0.38, 1, 0.38);
     const towerCapGeo = new THREE.OctahedronGeometry(0.22, 0);
@@ -97,8 +97,8 @@ function Dashboard3DContent({
       hit: THREE.Mesh;
     }[] = [];
 
-    for (let i = 0; i < 6; i++) {
-      const angle = (i / 6) * Math.PI * 2;
+    for (let i = 0; i < 7; i++) {
+      const angle = (i / 7) * Math.PI * 2;
       const rx = Math.cos(angle) * 2.15;
       const rz = Math.sin(angle) * 2.15;
 

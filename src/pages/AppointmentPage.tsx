@@ -39,6 +39,12 @@ export function AppointmentPage({ initialService }: { initialService?: string })
   const [appointments, setAppointments] = useState<AppointmentRecord[]>([]);
 
   useEffect(() => {
+    if (initialService) {
+      setService(initialService);
+    }
+  }, [initialService]);
+
+  useEffect(() => {
     fetch('/api/appointments')
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
@@ -95,7 +101,7 @@ export function AppointmentPage({ initialService }: { initialService?: string })
             Schedule a Callora Strategy Session
           </h1>
           <p className="mt-2 max-w-2xl text-sm sm:text-base text-[#475569]">
-            Meet directly with our operations and engineering leads to design your customer support, automation, or platform roadmap.
+            Meet directly with our operations and engineering leads to design your staff augmentation, AI automation, digital platform, or customer support roadmap.
           </p>
         </section>
 

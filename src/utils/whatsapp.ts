@@ -13,12 +13,12 @@ export interface WhatsAppQuickReply {
 
 export const WHATSAPP_QUICK_REPLIES: WhatsAppQuickReply[] = [
   {
-    id: 'bpo-customer-support',
-    label: 'BPO & Customer Support',
+    id: 'staff-augmentation',
+    label: 'Staff Augmentation',
     prefilledMessage:
-      "Hello Callora! I'm interested in your BPO & Customer Support services. I would like to discuss my business requirements.",
+      "Hello Callora! I'm interested in your Staff Augmentation services. I would like to discuss extending our team with skilled professionals.",
     previewResponse:
-      'Our 24/7 Customer Operations teams handle omnichannel voice, chat, email, and back-office SLA workflows. Click below to share your requirements on WhatsApp.',
+      'Extend your existing teams with pre-vetted IT & Non-IT professionals, dedicated development teams, and flexible remote staffing. Click below to share your requirements on WhatsApp.',
   },
   {
     id: 'ai-automation',
@@ -29,10 +29,26 @@ export const WHATSAPP_QUICK_REPLIES: WhatsAppQuickReply[] = [
       'We design production AI agents, document extraction pipelines, and cross-system workflow automation. Continue on WhatsApp to discuss your automation goals.',
   },
   {
-    id: 'website-development',
-    label: 'Website & Development',
+    id: 'digital-solutions',
+    label: 'Digital Solutions',
     prefilledMessage:
-      'Hello Callora! I need information about your website and development services.',
+      "Hello Callora! I'm interested in your Digital Solutions services. Please share more details.",
+    previewResponse:
+      'We build connected client portals, cloud workflow systems, and digitized operational hubs. Continue on WhatsApp to discuss your platform goals.',
+  },
+  {
+    id: 'hiring-solutions',
+    label: 'Hiring Solutions',
+    prefilledMessage:
+      'Hello Callora! I would like to know more about your Hiring Solutions.',
+    previewResponse:
+      'We manage technical and operational recruitment to build vetted long-term teams tailored to your culture and standards. Continue on WhatsApp to discuss your hiring needs.',
+  },
+  {
+    id: 'tech-development',
+    label: 'Tech & Development',
+    prefilledMessage:
+      'Hello Callora! I need information about your Tech & Development services.',
     previewResponse:
       'Our engineering team builds modern TypeScript web platforms, client portals, interactive 3D interfaces, and cloud APIs. Continue on WhatsApp to connect with us.',
   },
@@ -45,12 +61,12 @@ export const WHATSAPP_QUICK_REPLIES: WhatsAppQuickReply[] = [
       'We combine search, paid demand capture, conversion architecture, and attribution reporting to grow qualified pipeline. Continue on WhatsApp to get started.',
   },
   {
-    id: 'hiring-solutions',
-    label: 'Hiring Solutions',
+    id: 'bpo-customer-operations',
+    label: 'BPO & Customer Operations',
     prefilledMessage:
-      'Hello Callora! I would like to know more about your Hiring Solutions.',
+      "Hello Callora! I'm interested in your BPO & Customer Operations services. I would like to discuss my business requirements.",
     previewResponse:
-      'We assemble vetted remote engineering and customer operations pods tailored to your timezone and SLA standards. Continue on WhatsApp to discuss your hiring needs.',
+      'Our 24/7 Customer Operations teams handle omnichannel voice, chat, email, and back-office SLA workflows. Click below to share your requirements on WhatsApp.',
   },
   {
     id: 'other-inquiry',

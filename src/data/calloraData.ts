@@ -1,3 +1,16 @@
+export interface ServiceCoverageArea {
+  title: string;
+  description: string;
+}
+
+export interface ServiceDifferentiation {
+  title: string;
+  staffAugmentationPoint: string;
+  hiringSolutionsPoint: string;
+  relatedSlug: string;
+  relatedLabel: string;
+}
+
 export interface ServiceItem {
   id: string;
   slug: string;
@@ -8,9 +21,13 @@ export interface ServiceItem {
   summary: string;
   description: string;
   accentHex: string;
+  isPrimary?: boolean;
   capabilities: string[];
   outcomes: { label: string; value: string }[];
   architecture: string[];
+  coverageAreas?: ServiceCoverageArea[];
+  extendingTeamsExplanation?: string;
+  differentiation?: ServiceDifferentiation;
 }
 
 export interface ProcessStage {
@@ -51,33 +68,87 @@ export interface ProjectItem {
 
 export const CALLORA_SERVICES: ServiceItem[] = [
   {
-    id: 'bpo-ops',
-    slug: 'bpo-customer-operations',
+    id: 'staff-augmentation',
+    slug: 'staff-augmentation',
     index: '01',
-    title: 'BPO & Customer Operations',
-    shortTitle: 'Customer Ops',
-    tagline: '24/7 omnichannel service desks engineered for clarity and speed.',
+    title: 'Staff Augmentation',
+    shortTitle: 'Staff Augmentation',
+    tagline: 'Pre-vetted technical and operational talent integrated directly into your teams.',
     summary:
-      'Dedicated multilingual support teams, back-office workflow orchestration, and real-time SLA governance built to scale customer trust.',
+      'Scale your workforce with skilled, pre-vetted technical and operational professionals who integrate seamlessly into your existing teams, helping you accelerate delivery and maintain operational flexibility.',
     description:
-      'Callora designs and operates dedicated customer operations centers that unite trained human specialists with AI-assisted routing, live QA scoring, and unified CRM telemetry.',
+      'Callora Staff Augmentation enables businesses to extend their existing teams with skilled IT and non-IT professionals on demand—integrating directly into your tools, workflows, and engineering or operational cadence without the overhead of traditional full-time recruitment.',
     accentHex: '#2563EB',
+    isPrimary: true,
     capabilities: [
-      'Omnichannel Voice, Chat & Email Desk',
-      'Back-Office Data & Claims Processing',
-      'Tier 1–3 Technical Support Escalation',
-      'Continuous QA & Sentiment Telemetry',
+      'Dedicated IT & Non-IT Professionals',
+      'Flexible Short-Term & Long-Term Staffing',
+      'Remote & Dedicated Team Augmentation',
+      'Contract-Based & Project-Based Resource Allocation',
     ],
     outcomes: [
-      { label: 'First-Response SLA', value: '< 28 sec' },
-      { label: 'CSAT Benchmark', value: '96.4%' },
-      { label: 'Coverage Window', value: '24 / 7 / 365' },
+      { label: 'Talent Scope', value: 'IT & Non-IT' },
+      { label: 'Engagement Model', value: 'Short & Long-Term' },
+      { label: 'Integration Mode', value: 'Remote & Dedicated' },
     ],
     architecture: [
-      'Unified omnichannel ticket ingestion and priority triage',
-      'Real-time supervisor coaching and SLA breach prevention',
-      'Bi-directional CRM synchronization with zero manual re-entry',
+      'Direct integration into your existing engineering, product, or operational workflows',
+      'Flexible scaling across contract-based, project-based, and dedicated team engagements',
+      'Streamlined onboarding and ongoing alignment without traditional full-time recruitment overhead',
     ],
+    coverageAreas: [
+      {
+        title: 'IT Staff Augmentation',
+        description:
+          'Embed pre-vetted software engineers, QA analysts, cloud specialists, and technical practitioners directly into your active delivery pipelines.',
+      },
+      {
+        title: 'Non-IT Staff Augmentation',
+        description:
+          'Extend operations, administration, coordination, finance support, and back-office functions with experienced domain professionals.',
+      },
+      {
+        title: 'Dedicated Development Teams',
+        description:
+          'Add cohesive, dedicated engineering capacity aligned with your codebase, sprint rituals, and technical leadership.',
+      },
+      {
+        title: 'Remote Workforce Solutions',
+        description:
+          'Collaborate seamlessly with distributed professionals structured to work within your preferred communication channels and timezones.',
+      },
+      {
+        title: 'Contract-Based Staffing',
+        description:
+          'Engage specialized talent under flexible contract arrangements tailored to evolving operational workloads and seasonal peaks.',
+      },
+      {
+        title: 'Project-Based Resource Allocation',
+        description:
+          'Assign targeted technical and operational capacity to defined initiatives and milestones without permanent headcount commitments.',
+      },
+      {
+        title: 'Technical & Operational Talent',
+        description:
+          'Unite software development, QA, support, and operational execution roles under one consistent vetting and collaboration standard.',
+      },
+      {
+        title: 'Flexible Team Scaling',
+        description:
+          'Scale team capacity up or down as business priorities shift while keeping institutional knowledge and workflows intact.',
+      },
+    ],
+    extendingTeamsExplanation:
+      'Traditional full-time recruitment requires lengthy sourcing cycles, long-term payroll commitments, benefits administration, and fixed headcount overhead. Callora Staff Augmentation lets your organization extend its existing teams directly—keeping full ownership of your roadmap, daily standups, and delivery priorities while adding vetted capacity only where and when you need it.',
+    differentiation: {
+      title: 'Staff Augmentation vs. Hiring Solutions',
+      staffAugmentationPoint:
+        'Staff Augmentation focuses on extending your existing teams with flexible, pre-vetted technical and operational resources who integrate into your active workflows on contract, project, or dedicated engagements.',
+      hiringSolutionsPoint:
+        'Hiring Solutions focuses on recruitment and talent acquisition—sourcing, screening, evaluating, and building permanent or long-term talent pipelines for your organization.',
+      relatedSlug: 'hiring-solutions',
+      relatedLabel: 'Compare with Hiring Solutions',
+    },
   },
   {
     id: 'ai-automation',
@@ -222,6 +293,35 @@ export const CALLORA_SERVICES: ServiceItem[] = [
       'High-converting landing experiences integrated with CRM',
       'Automated lead scoring and instant sales routing',
       'Closed-loop revenue attribution across organic and paid channels',
+    ],
+  },
+  {
+    id: 'bpo-ops',
+    slug: 'bpo-customer-operations',
+    index: '07',
+    title: 'BPO & Customer Operations',
+    shortTitle: 'Customer Ops',
+    tagline: '24/7 omnichannel service desks engineered for clarity and speed.',
+    summary:
+      'Dedicated multilingual support teams, back-office workflow orchestration, and real-time SLA governance built to scale customer trust.',
+    description:
+      'Callora designs and operates dedicated customer operations centers that unite trained human specialists with AI-assisted routing, live QA scoring, and unified CRM telemetry.',
+    accentHex: '#2563EB',
+    capabilities: [
+      'Omnichannel Voice, Chat & Email Desk',
+      'Back-Office Data & Claims Processing',
+      'Tier 1–3 Technical Support Escalation',
+      'Continuous QA & Sentiment Telemetry',
+    ],
+    outcomes: [
+      { label: 'First-Response SLA', value: '< 28 sec' },
+      { label: 'CSAT Benchmark', value: '96.4%' },
+      { label: 'Coverage Window', value: '24 / 7 / 365' },
+    ],
+    architecture: [
+      'Unified omnichannel ticket ingestion and priority triage',
+      'Real-time supervisor coaching and SLA breach prevention',
+      'Bi-directional CRM synchronization with zero manual re-entry',
     ],
   },
 ];
@@ -413,18 +513,18 @@ export const CALLORA_PROJECTS: ProjectItem[] = [
 
 export const HERO_NODES = [
   {
+    id: 'hero-staff',
+    label: 'Staff Augmentation',
+    metric: 'IT & Non-IT Talent',
+    summary: 'Pre-vetted technical and operational professionals embedded seamlessly into your existing teams.',
+    serviceSlug: 'staff-augmentation',
+  },
+  {
     id: 'hero-ai',
     label: 'AI Intelligence',
     metric: '99.2% Accuracy',
     summary: 'Context-aware automation and voice copilots embedded directly into customer and back-office workflows.',
     serviceSlug: 'ai-automation',
-  },
-  {
-    id: 'hero-ops',
-    label: 'Customer Ops',
-    metric: '< 28s First Response',
-    summary: '24/7 omnichannel service teams unified by live SLA telemetry and continuous quality coaching.',
-    serviceSlug: 'bpo-customer-operations',
   },
   {
     id: 'hero-cloud',
@@ -434,10 +534,10 @@ export const HERO_NODES = [
     serviceSlug: 'digital-solutions',
   },
   {
-    id: 'hero-talent',
-    label: 'Global Talent',
-    metric: '7-Day Shortlist',
-    summary: 'Pre-vetted engineering and operations specialists seamlessly embedded into your workflows.',
-    serviceSlug: 'hiring-solutions',
+    id: 'hero-ops',
+    label: 'Customer Ops',
+    metric: '< 28s First Response',
+    summary: '24/7 omnichannel service teams unified by live SLA telemetry and continuous quality coaching.',
+    serviceSlug: 'bpo-customer-operations',
   },
 ];

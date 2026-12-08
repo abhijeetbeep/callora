@@ -61,7 +61,7 @@ export function ContactPage({ onNavigate }: { onNavigate: (path: string) => void
             Start a Conversation with Our Team
           </h1>
           <p className="mt-2 max-w-2xl text-sm sm:text-base text-[#475569]">
-            Have questions about BPO pods, AI integration, software engineering, or partnerships? Send us a direct inquiry below.
+            Have questions about staff augmentation, AI integration, software engineering, BPO pods, or partnerships? Send us a direct inquiry below.
           </p>
         </section>
 

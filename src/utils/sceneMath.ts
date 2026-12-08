@@ -185,7 +185,7 @@ export function interpolateSceneByScroll(scrollProgress: number): InterpolatedSc
 }
 
 /**
- * Computes spatial coordinates for the 6 service nodes as they transform from
+ * Computes spatial coordinates for the 7 service nodes as they transform from
  * tight orbital satellites around the sphere into a balanced 3D constellation.
  */
 export function computeServiceNodePosition(

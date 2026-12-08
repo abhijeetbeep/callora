@@ -188,9 +188,10 @@ export function createServiceNodesAssembly(mats: CalloraMaterialLibrary): {
 
   const cylGeo = new THREE.CylinderGeometry(0.14, 0.18, 0.44, 16);
   const octGeo = new THREE.OctahedronGeometry(0.26, 0);
+  const dodecaGeo = new THREE.DodecahedronGeometry(0.25, 0);
   const torusKnotGeo = new THREE.TorusKnotGeometry(0.22, 0.055, 48, 8, 2, 3);
   const finGeo = new THREE.BoxGeometry(0.52, 0.12, 0.12);
-  disposables.push(cylGeo, octGeo, torusKnotGeo, finGeo);
+  disposables.push(cylGeo, octGeo, dodecaGeo, torusKnotGeo, finGeo);
 
   const nodes: ServiceNodeHandle[] = CALLORA_SERVICES.map((svc, idx) => {
     const g = new THREE.Group();
@@ -200,7 +201,7 @@ export function createServiceNodesAssembly(mats: CalloraMaterialLibrary): {
     pedestal.position.y = -0.45;
     g.add(pedestal);
 
-    // Part 2: Primary beveled/sculpted body tailored to index
+    // Part 2: Primary beveled/sculpted body tailored to index (7 services)
     let primary: THREE.Mesh;
     if (idx === 0) {
       primary = new THREE.Mesh(hexGeo, mats.cobaltAlloy);
@@ -213,8 +214,10 @@ export function createServiceNodesAssembly(mats: CalloraMaterialLibrary): {
       primary = new THREE.Mesh(cylGeo, mats.cobaltAlloy);
     } else if (idx === 4) {
       primary = new THREE.Mesh(octGeo, mats.cobaltAlloy);
-    } else {
+    } else if (idx === 5) {
       primary = new THREE.Mesh(octGeo, mats.cyanCrystal);
+    } else {
+      primary = new THREE.Mesh(dodecaGeo, mats.cobaltAlloy);
     }
     primary.position.y = 0.05;
     g.add(primary);

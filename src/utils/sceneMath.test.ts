@@ -7,6 +7,7 @@ import {
   validateAppointmentInput,
   validateContactInput,
 } from './sceneMath.ts';
+import { CALLORA_SERVICES } from '../data/calloraData.ts';
 
 test('interpolateSceneByScroll transitions smoothly from hero to cta', () => {
   const start = interpolateSceneByScroll(0);
@@ -31,9 +32,30 @@ test('computeServiceNodePosition expands radially and isolates focused node', ()
   const rSpread = Math.hypot(spread[0], spread[1]);
   assert.ok(rSpread > rCompact * 1.5);
 
-  const focused = computeServiceNodePosition(2, 6, 1, 0, true, true);
-  const background = computeServiceNodePosition(0, 6, 1, 0, false, true);
+  const focused = computeServiceNodePosition(2, 7, 1, 0, true, true);
+  const background = computeServiceNodePosition(0, 7, 1, 0, false, true);
   assert.ok(focused[2] > background[2]);
+});
+
+test('CALLORA_SERVICES has all 7 services in required sequence with Staff Augmentation primary', () => {
+  assert.deepEqual(
+    CALLORA_SERVICES.map((s) => ({ index: s.index, title: s.title })),
+    [
+      { index: '01', title: 'Staff Augmentation' },
+      { index: '02', title: 'AI & Automation' },
+      { index: '03', title: 'Digital Solutions' },
+      { index: '04', title: 'Hiring Solutions' },
+      { index: '05', title: 'Tech & Development' },
+      { index: '06', title: 'Digital Marketing' },
+      { index: '07', title: 'BPO & Customer Operations' },
+    ],
+  );
+
+  const primary = CALLORA_SERVICES[0];
+  assert.equal(primary.isPrimary, true);
+  assert.equal(primary.coverageAreas?.length, 8);
+  assert.ok(primary.extendingTeamsExplanation);
+  assert.ok(primary.differentiation);
 });
 
 test('expDampFactor stays bounded in [0, 1]', () => {
